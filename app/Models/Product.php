@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -35,5 +36,14 @@ class Product extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class)->withTrashed();
+    }
+
+    /**
+     * URL gambar produk, atau null bila belum ada gambar.
+     * Dipanggil di view sebagai $product->image_url
+     */
+    protected function imageUrl(): Attribute
+    {
+        return Attribute::get(fn () => $this->image ? asset('storage/'.$this->image) : null);
     }
 }
